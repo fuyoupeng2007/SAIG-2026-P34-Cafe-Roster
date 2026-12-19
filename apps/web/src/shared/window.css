@@ -1,0 +1,250 @@
+.win {
+  --accent: #105952;
+  --dark: #102f32;
+  --tint: #e1eee7;
+  --bg: #f4f5f0;
+  --pop: #d8ef87;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--dark);
+  font:
+    16px/1.65 "Microsoft YaHei",
+    sans-serif;
+  padding-bottom: 60px;
+}
+.win > header,
+.win main {
+  width: min(1180px, 92%);
+  margin: auto;
+}
+.win > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #24353526;
+  padding: 20px 0;
+  gap: 10px;
+}
+.win > header a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: bold;
+}
+.win main {
+  padding-top: 32px;
+}
+.win h1,
+.win h2,
+.win h3 {
+  font-family: inherit;
+  letter-spacing: -0.03em;
+}
+.win h1 {
+  font-size: clamp(1.75em, 3.2vw, 3em);
+  margin: 6px 0 12px;
+}
+.win h2 {
+  font-size: 1.42em;
+  margin: 0 0 15px;
+}
+.win h3 {
+  font-size: 1.12em;
+  margin: 5px 0;
+}
+.win p {
+  margin: 8px 0;
+}
+.win small,
+.win .sub {
+  font-size: 0.87em;
+  color: var(--accent);
+}
+.win .tag {
+  font:
+    bold 0.83em/1.6 Consolas,
+    monospace;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+}
+.win .box,
+.win .lead {
+  border-radius: 22px;
+  padding: clamp(18px, 2.2vw, 34px);
+  background: white;
+  border: 1px solid #24353519;
+  box-shadow: 0 10px 32px #12211f06;
+}
+.win .lead {
+  background: var(--dark);
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+.win .lead small,
+.win .lead .tag {
+  color: var(--pop);
+}
+.win .cols,
+.win .tiles {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(290px, 1fr);
+  gap: 22px;
+  align-items: start;
+  margin: 22px 0;
+}
+.win .tiles {
+  grid-template-columns: repeat(3, 1fr);
+  align-items: stretch;
+  gap: 14px;
+}
+.win .stack {
+  display: grid;
+  gap: 14px;
+}
+.win .bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+}
+.win button,
+.win .btn {
+  font: 600 0.94em/1.5 inherit;
+  font-family: inherit;
+  font-size: 0.95em;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+  border-radius: 12px;
+  background: var(--tint);
+  color: var(--dark);
+  padding: 12px 17px;
+  min-height: 46px;
+  font-weight: 600;
+}
+.win button.go,
+.win .btn {
+  background: var(--accent);
+  color: white;
+}
+.win .lead button,
+.win .lead .btn {
+  background: var(--pop);
+  color: var(--dark);
+}
+.win button:hover {
+  box-shadow: inset 0 0 0 2px currentColor;
+  filter: none;
+}
+.win :focus-visible {
+  outline: 4px solid #ce6d13;
+  outline-offset: 3px;
+}
+.win button:disabled {
+  opacity: 0.54;
+  cursor: default;
+}
+.win input,
+.win select,
+.win textarea {
+  background: white;
+  border: 1px solid #879995;
+  font: inherit;
+  color: var(--dark);
+}
+.win .note {
+  border-radius: 14px;
+  background: var(--tint);
+  padding: 15px 18px;
+}
+.win hr {
+  border-color: #364d4c24;
+  margin: 18px 0;
+}
+.win .meter {
+  height: 6px;
+  background: var(--tint);
+  margin: 18px 0 26px;
+  border-radius: 6px;
+}
+.win .meter i {
+  display: block;
+  height: 100%;
+  border-radius: 6px;
+  background: var(--accent);
+}
+.win .answer {
+  margin: 9px 0 16px auto;
+  background: var(--tint);
+  padding: 10px 16px;
+  border-radius: 14px 14px 0 14px;
+  width: fit-content;
+}
+.win .pick {
+  width: 100%;
+  justify-content: space-between;
+  background: white;
+  border: 1px solid #899f964d;
+  text-align: left;
+  gap: 12px;
+}
+.win .pick:hover {
+  background: var(--tint);
+}
+.win .number {
+  font:
+    bold 2em/1.2 Consolas,
+    monospace;
+  color: var(--accent);
+}
+.win .lead .number {
+  color: var(--pop);
+}
+.win .globe {
+  background: repeating-radial-gradient(
+    ellipse at 60% 48%,
+    transparent 0 8px,
+    #d8ef87aa 9px 10px,
+    transparent 11px 16px
+  );
+  width: 190px;
+  height: 145px;
+  transform: rotate(-24deg);
+  border-radius: 50%;
+  flex: none;
+}
+@media (max-width: 780px) {
+  .win .cols,
+  .win .tiles {
+    grid-template-columns: 1fr;
+  }
+  .win .globe {
+    display: none;
+  }
+  .win main {
+    padding-top: 15px;
+  }
+  .win > header {
+    font-size: 0.86em;
+  }
+  .win .box,
+  .win .lead {
+    padding: 18px;
+  }
+  .win .cols {
+    gap: 12px;
+  }
+}
+@media print {
+  .win > header,
+  .win button,
+  .win .btn {
+    display: none;
+  }
+  .win .box {
+    break-inside: avoid;
+  }
+}

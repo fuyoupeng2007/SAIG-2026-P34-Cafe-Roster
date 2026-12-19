@@ -1,0 +1,1 @@
+import tailwind from '@tailwindcss/vite';export default {root:'apps/web',esbuild:{jsx:'automatic'},plugins:[tailwind()]}
